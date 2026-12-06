@@ -7,7 +7,7 @@ stack:
   - Redis
   - Lua
 ext: .go
-order: 7
+order: 8
 status_en: open source
 status_ko: 오픈소스
 year_en: 2026 — now
