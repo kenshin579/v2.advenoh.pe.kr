@@ -11,7 +11,7 @@ stack:
   - SQLite
   - MQTT
 ext: .go
-order: 4
+order: 5
 status_en: released
 status_ko: 출시됨
 year_en: 2026 — now
