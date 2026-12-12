@@ -72,7 +72,7 @@ Required for live data (loaders degrade to cache/fallback when absent, so `npm r
 - **Path aliases** (`tsconfig.json`): use `@/*` for repo root (e.g. `@/lib/site-config`, `@/components/...`) and `@shared/*` for `shared/`. Never use relative `../` paths across directories.
 - `lib/site-config.ts` is the source of truth for author info, external data-source URLs, sidebar service links, and `githubLogin`. Add new external services/links here.
 - SEO/structured data: `app/sitemap.ts`, `app/robots.ts`, and `lib/structured-data.ts` (JSON-LD injected in the page components).
-- `docs/done/` holds completed PRD/implementation notes and regression screenshots — useful history, not active spec.
+- `docs/done/Profile/` holds the profile page design mockups.
 
 ## Deployment
 
