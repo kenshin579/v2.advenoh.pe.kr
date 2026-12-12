@@ -1,0 +1,41 @@
+name: Deploy to Cloudflare Workers
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      # 빌드 때 GitHub 기여 그래프(lib/github.ts)와 서비스 상태(lib/status.ts)를 받아 페이지에 넣는다.
+      # 값이 없으면 빈 그래프 · 빈 상태로 조용히 빌드되므로 secret 을 꼭 넣는다.
+      # Actions secret 은 GITHUB_ 으로 시작할 수 없어 CONTRIB_GITHUB_TOKEN 으로 받아 넘긴다.
+      - run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.CONTRIB_GITHUB_TOKEN }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      # public/ 은 빌드 때 채워지는 폴더라 Cloudflare 설정 파일은 cloudflare/ 에 두고 여기서 복사한다
+      - name: Copy Cloudflare config files
+        run: cp cloudflare/_headers out/
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.173.1"
+          command: deploy
