@@ -1,0 +1,6 @@
+# 보안 헤더 (Netlify netlify.toml 에서 옮김)
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin
