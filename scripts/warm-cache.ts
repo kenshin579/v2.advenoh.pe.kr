@@ -1,7 +1,7 @@
 /**
  * 모든 외부 데이터 loader를 호출해 `.cache/*.json` 시드를 생성한다.
  * 로컬에서 `npx tsx scripts/warm-cache.ts` 로 실행 후 생성된 `.cache/*.json`을 git에 커밋한다.
- * Netlify 빌드는 자체적으로 fetch 후 덮어쓰지만, 실패 시 stale fallback으로 이 시드가 사용된다.
+ * 배포 빌드(GitHub Actions)는 자체적으로 fetch 후 덮어쓰지만, 실패 시 stale fallback으로 이 시드가 사용된다.
  */
 import { getStatusSnapshot } from '../lib/status'
 import { getGithubContrib } from '../lib/github'

@@ -5,7 +5,7 @@ cover: cover.png
 stack:
   - Next.js
   - Markdown
-  - Netlify
+  - Cloudflare Workers
 ext: .md
 order: 11
 status_en: live
@@ -21,9 +21,9 @@ dek_ko: 국내외 주식·ETF·채권·펀드에 대한 전문 투자 분석·�
 overview_ko: |
   투자 관련 분석글 100+ 편을 보유한 정적 사이트. 
   빌드 타임에 Markdown을 JSON으로 변환해 Next.js Static Export로 배포.
-  RSS/Sitemap/robots 자동 생성, Netlify 호스팅.
+  RSS/Sitemap/robots 자동 생성, Cloudflare Workers 호스팅.
 overview_en: |
   A static site with 100+ investment analysis articles.
   Markdown is converted to JSON at build time and deployed via Next.js Static Export.
-  Automatic RSS feed, sitemap, and robots.txt generation, hosted on Netlify.
+  Automatic RSS feed, sitemap, and robots.txt generation, hosted on Cloudflare Workers.
 ---

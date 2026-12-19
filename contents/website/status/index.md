@@ -7,7 +7,7 @@ stack:
   - Python
   - Supabase
   - GitHub Actions
-  - Netlify
+  - Cloudflare Workers
 ext: .ts
 order: 9
 status_en: live

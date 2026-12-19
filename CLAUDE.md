@@ -37,7 +37,7 @@ Despite being a **static export**, this is not a plain static site. It is a pers
 | `lib/writing.ts` | RSS feeds (blog + investment, `fast-xml-parser`) | latest posts, totals |
 | `lib/profile-readme.ts` | local markdown (`contents/profile`) | profile facts |
 
-Every network loader is wrapped by `lib/cache.ts::withCache(file, fetcher, fallback)` with a **hybrid policy**: try live fetch → on success overwrite `.cache/<file>.json` and return fresh → on failure return the last cached value (stale, logs WARN) → if no cache exists return `fallback`. Because Netlify builds may hit rate limits or outages, seed caches are generated locally with `scripts/warm-cache.ts` and **`.cache/*.json` is committed to git** (not gitignored). Regenerate and commit these when feeds change.
+Every network loader is wrapped by `lib/cache.ts::withCache(file, fetcher, fallback)` with a **hybrid policy**: try live fetch → on success overwrite `.cache/<file>.json` and return fresh → on failure return the last cached value (stale, logs WARN) → if no cache exists return `fallback`. Because deploy builds (GitHub Actions) may hit rate limits or outages, seed caches are generated locally with `scripts/warm-cache.ts` and **`.cache/*.json` is committed to git** (not gitignored). Regenerate and commit these when feeds change.
 
 ### Client live re-fetch
 
@@ -76,4 +76,4 @@ Required for live data (loaders degrade to cache/fallback when absent, so `npm r
 
 ## Deployment
 
-Netlify (`netlify.toml`): build `npm run build`, publish `out/`, with security headers and a 404 redirect. `next.config.mjs` sets `output: 'export'` and `images.unoptimized: true` (required for static hosting).
+Cloudflare Workers static assets. On push to `main`, `.github/workflows/deploy.yml` runs `npm run build` (with the Supabase secrets and a GitHub token for the contribution graph), copies `cloudflare/_headers` (security headers) into `out/`, and runs `wrangler deploy` (secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). `wrangler.jsonc` serves `out/` on the `advenoh.pe.kr/*` route and returns `404.html` for unknown paths; the `www` → apex 301 is a Cloudflare Redirect Rule. `next.config.mjs` sets `output: 'export'` and `images.unoptimized: true` (required for static hosting).
