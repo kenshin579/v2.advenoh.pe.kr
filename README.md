@@ -11,7 +11,7 @@
 - **Theme**: next-themes (다크/라이트 모드)
 - **Content**: Markdown (gray-matter)
 - **Validation**: Zod
-- **Deployment**: Netlify
+- **Deployment**: Cloudflare Workers (정적 자산)
 
 ## 📦 설치
 
@@ -64,7 +64,8 @@ npm run build
 │   └── *.md              # 포트폴리오 아이템
 ├── shared/               # 공유 스키마
 │   └── schema.ts         # Zod 스키마
-└── netlify.toml          # Netlify 배포 설정
+├── cloudflare/_headers   # 보안 헤더 (배포 때 out/ 으로 복사)
+└── wrangler.jsonc        # Cloudflare Workers 배포 설정
 ```
 
 ## 📝 콘텐츠 관리
@@ -92,15 +93,15 @@ description: 프로젝트 설명
 
 ## 🌐 배포
 
-### Netlify 배포
+### Cloudflare Workers 배포
 
-프로젝트는 Netlify에 자동 배포되도록 설정되어 있습니다:
+`main` 브랜치에 push 되면 GitHub Actions(`.github/workflows/deploy.yml`)가 자동으로 배포합니다:
 
-1. GitHub 저장소를 Netlify에 연결
-2. Build command: `npm run build`
-3. Publish directory: `out`
+1. `npm run build` 로 `out/` 생성 (Supabase secret 으로 서비스 상태를 읽는다)
+2. `cloudflare/_headers` 를 `out/` 으로 복사
+3. `wrangler deploy` 로 Workers 정적 자산에 올린다 (secret `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`)
 
-`netlify.toml` 파일에 빌드 설정과 헤더, 리다이렉트 규칙이 정의되어 있습니다.
+운영 주소(`advenoh.pe.kr/*`)와 404 처리는 `wrangler.jsonc` 에 있습니다. `www` → apex 301 은 Cloudflare Redirect Rule 이 맡습니다.
 
 ### 수동 배포
 

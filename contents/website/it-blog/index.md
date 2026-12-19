@@ -6,7 +6,7 @@ cover: cover.png
 stack:
   - Next.js
   - Markdown
-  - Netlify
+  - Cloudflare Workers
 ext: .md
 order: 10
 status_en: live

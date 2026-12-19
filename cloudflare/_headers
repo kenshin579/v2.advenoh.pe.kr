@@ -1,4 +1,4 @@
-# 보안 헤더 (Netlify netlify.toml 에서 옮김)
+# 보안 헤더
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
