@@ -44,6 +44,7 @@ export type PortfolioItem = {
   slug: string
 
   status?: string
+  isLive: boolean
   year?: string
   role?: string
   stack?: string[]
@@ -113,6 +114,8 @@ export function getPortfolioItems(locale: Locale): PortfolioItem[] {
         cover: validated.cover,
         slug: folder.name,
         status: pick(data, 'status', locale),
+        // 화면 언어와 상관없이 같은 항목에 표시되도록 영어 상태값으로 판단한다
+        isLive: pick(data, 'status', 'en')?.toLowerCase().startsWith('live') ?? false,
         year: pick(data, 'year', locale),
         role: pick(data, 'role', locale),
         stack: validated.stack,

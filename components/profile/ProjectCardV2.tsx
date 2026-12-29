@@ -32,7 +32,6 @@ export function ProjectCardV2({
   t,
 }: ProjectCardV2Props) {
   const dek = item.dek ?? item.description
-  const isLive = item.status?.toLowerCase().startsWith('live') ?? false
   const coverSrc = item.cover ? `/portfolio/${item.slug}/${item.cover}` : null
   const host = hostOf(item.site)
 
@@ -67,9 +66,9 @@ export function ProjectCardV2({
               {item.slug}
               <span className="text-profile-accent">{item.ext ?? ''}</span>
             </h3>
-            {isLive && (
+            {item.isLive && (
               <span
-                className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-profile-muted"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.08em] text-profile-muted"
                 title={item.status}
               >
                 <i
@@ -146,9 +145,9 @@ export function ProjectCardV2({
           {item.slug}
           <span className="text-profile-accent">{item.ext ?? ''}</span>
         </div>
-        {isLive && (
+        {item.isLive && (
           <div
-            className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-profile-muted"
+            className="flex shrink-0 items-center gap-1.5 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.08em] text-profile-muted"
             title={item.status}
           >
             <i
