@@ -9,7 +9,7 @@ stack:
   - GitHub Actions
   - Cloudflare Workers
 ext: .ts
-order: 9
+order: 10
 status_en: live
 status_ko: 운영 중
 year_en: 2026 — now
