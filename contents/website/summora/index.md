@@ -9,7 +9,6 @@ stack:
   - Echo
   - GORM
   - MySQL
-  - OpenAI
   - Kubernetes
   - Helm
 ext: .go

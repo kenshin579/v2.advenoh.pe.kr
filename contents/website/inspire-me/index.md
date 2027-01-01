@@ -9,7 +9,6 @@ stack:
   - GORM
   - MySQL
   - Redis
-  - OpenAI
   - Kubernetes
   - Helm
 ext: .go
