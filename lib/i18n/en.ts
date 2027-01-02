@@ -70,6 +70,7 @@ export const en = {
     open: 'open',
     search: 'search',
     close: 'close',
+    privacy: 'privacy',
   },
   stats: {
     servicesUp: 'services up',

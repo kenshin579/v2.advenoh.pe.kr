@@ -97,7 +97,7 @@ export function ProfileShell({
         <RightRail github={github} latestPosts={writing.latest} status={status} t={t} />
       </div>
 
-      <StatusBar section={activeSection ? `#${activeSection}` : '#readme'} t={t} />
+      <StatusBar section={activeSection ? `#${activeSection}` : '#readme'} locale={locale} t={t} />
 
       <NoiseOverlay />
       <CommandPalette projects={portfolioItems} latestPosts={writing.latest} t={t} />
