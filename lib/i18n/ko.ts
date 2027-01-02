@@ -72,6 +72,7 @@ export const ko: Dict = {
     open: '열기',
     search: '검색',
     close: '닫기',
+    privacy: '개인정보 처리 안내',
   },
   stats: {
     servicesUp: '서비스 정상',
